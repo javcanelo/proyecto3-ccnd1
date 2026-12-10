@@ -1,0 +1,523 @@
+patient	motivo
+TCGA-4P-AA8J	Incluido
+TCGA-BA-4074	Incluido
+TCGA-BA-4075	Incluido
+TCGA-BA-4076	Incluido
+TCGA-BA-4077	Incluido
+TCGA-BA-4078	Incluido
+TCGA-BA-5149	Incluido
+TCGA-BA-5151	Incluido
+TCGA-BA-5152	Incluido
+TCGA-BA-5153	Incluido
+TCGA-BA-5555	Incluido
+TCGA-BA-5556	Incluido
+TCGA-BA-5557	Incluido
+TCGA-BA-5558	Incluido
+TCGA-BA-5559	Incluido
+TCGA-BA-6868	Incluido
+TCGA-BA-6869	Incluido
+TCGA-BA-6870	Incluido
+TCGA-BA-6871	Incluido
+TCGA-BA-6872	Incluido
+TCGA-BA-6873	Incluido
+TCGA-BA-7269	Incluido
+TCGA-BA-A4IF	Sin lámina en el archivo TITAN
+TCGA-BA-A4IG	Sin lámina en el archivo TITAN
+TCGA-BA-A4IH	Sin lámina en el archivo TITAN
+TCGA-BA-A4II	Sin lámina en el archivo TITAN
+TCGA-BA-A6D8	Incluido
+TCGA-BA-A6DA	Incluido
+TCGA-BA-A6DB	Incluido
+TCGA-BA-A6DD	Incluido
+TCGA-BA-A6DE	Incluido
+TCGA-BA-A6DF	Incluido
+TCGA-BA-A6DG	Incluido
+TCGA-BA-A6DI	Incluido
+TCGA-BA-A6DJ	Incluido
+TCGA-BA-A6DL	Incluido
+TCGA-BA-A8YP	Incluido
+TCGA-BB-4217	Incluido
+TCGA-BB-4223	Incluido
+TCGA-BB-4224	Incluido
+TCGA-BB-4225	Incluido
+TCGA-BB-4227	Incluido
+TCGA-BB-4228	Incluido
+TCGA-BB-7861	Incluido
+TCGA-BB-7862	Incluido
+TCGA-BB-7863	Incluido
+TCGA-BB-7864	Incluido
+TCGA-BB-7866	Incluido
+TCGA-BB-7870	Incluido
+TCGA-BB-7871	Incluido
+TCGA-BB-7872	Incluido
+TCGA-BB-8596	Incluido
+TCGA-BB-8601	Incluido
+TCGA-BB-A5HU	Incluido
+TCGA-BB-A5HY	Incluido
+TCGA-BB-A5HZ	Incluido
+TCGA-BB-A6UM	Incluido
+TCGA-BB-A6UO	Incluido
+TCGA-C9-A47Z	Incluido
+TCGA-C9-A480	Incluido
+TCGA-CN-4722	Incluido
+TCGA-CN-4723	Incluido
+TCGA-CN-4725	Incluido
+TCGA-CN-4726	Incluido
+TCGA-CN-4727	Incluido
+TCGA-CN-4728	Incluido
+TCGA-CN-4729	Incluido
+TCGA-CN-4730	Incluido
+TCGA-CN-4731	Incluido
+TCGA-CN-4733	Incluido
+TCGA-CN-4735	Incluido
+TCGA-CN-4736	Incluido
+TCGA-CN-4737	Incluido
+TCGA-CN-4738	Incluido
+TCGA-CN-4739	Incluido
+TCGA-CN-4740	Incluido
+TCGA-CN-4741	Incluido
+TCGA-CN-4742	Incluido
+TCGA-CN-5355	Incluido
+TCGA-CN-5356	Incluido
+TCGA-CN-5358	Incluido
+TCGA-CN-5359	Incluido
+TCGA-CN-5360	Incluido
+TCGA-CN-5363	Incluido
+TCGA-CN-5364	Incluido
+TCGA-CN-5365	Incluido
+TCGA-CN-5366	Incluido
+TCGA-CN-5367	Incluido
+TCGA-CN-5369	Incluido
+TCGA-CN-5370	Sin lámina en el archivo TITAN
+TCGA-CN-5373	Incluido
+TCGA-CN-5374	Incluido
+TCGA-CN-6010	Incluido
+TCGA-CN-6011	Incluido
+TCGA-CN-6012	Incluido
+TCGA-CN-6013	Incluido
+TCGA-CN-6016	Incluido
+TCGA-CN-6017	Incluido
+TCGA-CN-6018	Incluido
+TCGA-CN-6019	Incluido
+TCGA-CN-6020	Incluido
+TCGA-CN-6021	Incluido
+TCGA-CN-6022	Incluido
+TCGA-CN-6023	Incluido
+TCGA-CN-6024	Incluido
+TCGA-CN-6988	Incluido
+TCGA-CN-6989	Incluido
+TCGA-CN-6992	Incluido
+TCGA-CN-6994	Incluido
+TCGA-CN-6995	Sin lámina en el archivo TITAN
+TCGA-CN-6996	Incluido
+TCGA-CN-6997	Incluido
+TCGA-CN-6998	Incluido
+TCGA-CN-A497	Sin lámina en el archivo TITAN
+TCGA-CN-A498	Sin lámina en el archivo TITAN
+TCGA-CN-A499	Sin lámina en el archivo TITAN
+TCGA-CN-A49A	Sin lámina en el archivo TITAN
+TCGA-CN-A49B	Sin lámina en el archivo TITAN
+TCGA-CN-A49C	Sin lámina en el archivo TITAN
+TCGA-CN-A63T	Incluido
+TCGA-CN-A63U	Incluido
+TCGA-CN-A63V	Incluido
+TCGA-CN-A63W	Incluido
+TCGA-CN-A63Y	Incluido
+TCGA-CN-A640	Incluido
+TCGA-CN-A641	Incluido
+TCGA-CN-A642	Incluido
+TCGA-CN-A6UY	Sin lámina en el archivo TITAN
+TCGA-CN-A6V1	Sin lámina en el archivo TITAN
+TCGA-CN-A6V3	Sin lámina en el archivo TITAN
+TCGA-CN-A6V6	Sin lámina en el archivo TITAN
+TCGA-CN-A6V7	Sin lámina en el archivo TITAN
+TCGA-CQ-5323	Incluido
+TCGA-CQ-5324	Incluido
+TCGA-CQ-5325	Incluido
+TCGA-CQ-5326	Incluido
+TCGA-CQ-5327	Sin lámina en el archivo TITAN
+TCGA-CQ-5329	Incluido
+TCGA-CQ-5330	Incluido
+TCGA-CQ-5331	Incluido
+TCGA-CQ-5332	Incluido
+TCGA-CQ-5333	Incluido
+TCGA-CQ-5334	Incluido
+TCGA-CQ-6218	Incluido
+TCGA-CQ-6220	Incluido
+TCGA-CQ-6221	Sin lámina en el archivo TITAN
+TCGA-CQ-6223	Incluido
+TCGA-CQ-6224	Incluido
+TCGA-CQ-6225	Incluido
+TCGA-CQ-6227	Incluido
+TCGA-CQ-6228	Incluido
+TCGA-CQ-6229	Incluido
+TCGA-CQ-7063	Incluido
+TCGA-CQ-7064	Incluido
+TCGA-CQ-7065	Incluido
+TCGA-CQ-7067	Incluido
+TCGA-CQ-7068	Incluido
+TCGA-CQ-7069	Incluido
+TCGA-CQ-7071	Incluido
+TCGA-CQ-7072	Incluido
+TCGA-CQ-A4C6	Incluido
+TCGA-CQ-A4C7	Incluido
+TCGA-CQ-A4C9	Incluido
+TCGA-CQ-A4CA	Incluido
+TCGA-CQ-A4CB	Incluido
+TCGA-CQ-A4CD	Incluido
+TCGA-CQ-A4CE	Incluido
+TCGA-CQ-A4CG	Incluido
+TCGA-CQ-A4CH	Incluido
+TCGA-CQ-A4CI	Incluido
+TCGA-CR-5243	Sin lámina en el archivo TITAN
+TCGA-CR-5247	Sin lámina en el archivo TITAN
+TCGA-CR-5248	Sin lámina en el archivo TITAN
+TCGA-CR-5249	Sin lámina en el archivo TITAN
+TCGA-CR-5250	Sin lámina en el archivo TITAN
+TCGA-CR-6467	Sin lámina en el archivo TITAN
+TCGA-CR-6470	Sin lámina en el archivo TITAN
+TCGA-CR-6471	Sin lámina en el archivo TITAN
+TCGA-CR-6472	Sin lámina en el archivo TITAN
+TCGA-CR-6473	Sin lámina en el archivo TITAN
+TCGA-CR-6474	Sin lámina en el archivo TITAN
+TCGA-CR-6477	Sin lámina en el archivo TITAN
+TCGA-CR-6478	Sin lámina en el archivo TITAN
+TCGA-CR-6480	Sin lámina en el archivo TITAN
+TCGA-CR-6481	Sin lámina en el archivo TITAN
+TCGA-CR-6482	Sin lámina en el archivo TITAN
+TCGA-CR-6484	Sin lámina en el archivo TITAN
+TCGA-CR-6487	Sin lámina en el archivo TITAN
+TCGA-CR-6488	Sin lámina en el archivo TITAN
+TCGA-CR-6491	Sin lámina en el archivo TITAN
+TCGA-CR-6492	Sin lámina en el archivo TITAN
+TCGA-CR-6493	Sin lámina en el archivo TITAN
+TCGA-CR-7364	Sin lámina en el archivo TITAN
+TCGA-CR-7365	Sin lámina en el archivo TITAN
+TCGA-CR-7367	Sin lámina en el archivo TITAN
+TCGA-CR-7368	Sin lámina en el archivo TITAN
+TCGA-CR-7369	Sin lámina en el archivo TITAN
+TCGA-CR-7370	Sin lámina en el archivo TITAN
+TCGA-CR-7371	Sin lámina en el archivo TITAN
+TCGA-CR-7372	Sin lámina en el archivo TITAN
+TCGA-CR-7373	Sin lámina en el archivo TITAN
+TCGA-CR-7374	Sin lámina en el archivo TITAN
+TCGA-CR-7376	Sin lámina en el archivo TITAN
+TCGA-CR-7377	Sin lámina en el archivo TITAN
+TCGA-CR-7379	Sin lámina en el archivo TITAN
+TCGA-CR-7380	Sin lámina en el archivo TITAN
+TCGA-CR-7382	Sin lámina en el archivo TITAN
+TCGA-CR-7383	Sin lámina en el archivo TITAN
+TCGA-CR-7385	Sin lámina en el archivo TITAN
+TCGA-CR-7386	Sin lámina en el archivo TITAN
+TCGA-CR-7388	Sin lámina en el archivo TITAN
+TCGA-CR-7389	Sin lámina en el archivo TITAN
+TCGA-CR-7390	Sin lámina en el archivo TITAN
+TCGA-CR-7391	Sin lámina en el archivo TITAN
+TCGA-CR-7392	Sin lámina en el archivo TITAN
+TCGA-CR-7393	Sin lámina en el archivo TITAN
+TCGA-CR-7394	Sin lámina en el archivo TITAN
+TCGA-CR-7395	Sin lámina en el archivo TITAN
+TCGA-CR-7397	Sin lámina en el archivo TITAN
+TCGA-CR-7398	Sin lámina en el archivo TITAN
+TCGA-CR-7399	Sin lámina en el archivo TITAN
+TCGA-CR-7401	Sin lámina en el archivo TITAN
+TCGA-CR-7402	Sin lámina en el archivo TITAN
+TCGA-CR-7404	Sin lámina en el archivo TITAN
+TCGA-CV-5430	Incluido
+TCGA-CV-5431	Incluido
+TCGA-CV-5432	Incluido
+TCGA-CV-5434	Incluido
+TCGA-CV-5435	Incluido
+TCGA-CV-5436	Incluido
+TCGA-CV-5439	Incluido
+TCGA-CV-5440	Incluido
+TCGA-CV-5441	Incluido
+TCGA-CV-5442	Incluido
+TCGA-CV-5443	Incluido
+TCGA-CV-5444	Incluido
+TCGA-CV-5966	Incluido
+TCGA-CV-5970	Incluido
+TCGA-CV-5971	Incluido
+TCGA-CV-5973	Incluido
+TCGA-CV-5976	Incluido
+TCGA-CV-5977	Incluido
+TCGA-CV-5978	Incluido
+TCGA-CV-5979	Incluido
+TCGA-CV-6003	Incluido
+TCGA-CV-6433	Incluido
+TCGA-CV-6436	Incluido
+TCGA-CV-6441	Incluido
+TCGA-CV-6933	Incluido
+TCGA-CV-6934	Incluido
+TCGA-CV-6935	Incluido
+TCGA-CV-6936	Incluido
+TCGA-CV-6937	Incluido
+TCGA-CV-6938	Incluido
+TCGA-CV-6939	Incluido
+TCGA-CV-6940	Incluido
+TCGA-CV-6941	Incluido
+TCGA-CV-6942	Incluido
+TCGA-CV-6943	Incluido
+TCGA-CV-6945	Incluido
+TCGA-CV-6948	Incluido
+TCGA-CV-6950	Incluido
+TCGA-CV-6951	Incluido
+TCGA-CV-6952	Incluido
+TCGA-CV-6953	Incluido
+TCGA-CV-6954	Incluido
+TCGA-CV-6955	Incluido
+TCGA-CV-6956	Incluido
+TCGA-CV-6959	Incluido
+TCGA-CV-6960	Incluido
+TCGA-CV-6961	Incluido
+TCGA-CV-6962	Incluido
+TCGA-CV-7089	Incluido
+TCGA-CV-7090	Incluido
+TCGA-CV-7091	Incluido
+TCGA-CV-7095	Incluido
+TCGA-CV-7097	Incluido
+TCGA-CV-7099	Incluido
+TCGA-CV-7100	Incluido
+TCGA-CV-7101	Incluido
+TCGA-CV-7102	Incluido
+TCGA-CV-7103	Incluido
+TCGA-CV-7104	Incluido
+TCGA-CV-7177	Incluido
+TCGA-CV-7178	Incluido
+TCGA-CV-7180	Incluido
+TCGA-CV-7183	Incluido
+TCGA-CV-7235	Incluido
+TCGA-CV-7236	Incluido
+TCGA-CV-7238	Incluido
+TCGA-CV-7242	Incluido
+TCGA-CV-7243	Incluido
+TCGA-CV-7245	Incluido
+TCGA-CV-7247	Incluido
+TCGA-CV-7248	Incluido
+TCGA-CV-7250	Incluido
+TCGA-CV-7252	Incluido
+TCGA-CV-7253	Incluido
+TCGA-CV-7254	Incluido
+TCGA-CV-7255	Incluido
+TCGA-CV-7261	Incluido
+TCGA-CV-7263	Incluido
+TCGA-CV-7406	Incluido
+TCGA-CV-7407	Incluido
+TCGA-CV-7409	Incluido
+TCGA-CV-7410	Incluido
+TCGA-CV-7411	Incluido
+TCGA-CV-7413	Incluido
+TCGA-CV-7414	Incluido
+TCGA-CV-7415	Incluido
+TCGA-CV-7416	Incluido
+TCGA-CV-7418	Incluido
+TCGA-CV-7421	Incluido
+TCGA-CV-7422	Incluido
+TCGA-CV-7423	Incluido
+TCGA-CV-7424	Incluido
+TCGA-CV-7425	Incluido
+TCGA-CV-7427	Incluido
+TCGA-CV-7428	Incluido
+TCGA-CV-7429	Incluido
+TCGA-CV-7430	Incluido
+TCGA-CV-7432	Incluido
+TCGA-CV-7433	Incluido
+TCGA-CV-7434	Incluido
+TCGA-CV-7435	Incluido
+TCGA-CV-7437	Incluido
+TCGA-CV-7438	Incluido
+TCGA-CV-7440	Incluido
+TCGA-CV-A45O	Incluido
+TCGA-CV-A45P	Incluido
+TCGA-CV-A45Q	Incluido
+TCGA-CV-A45R	Incluido
+TCGA-CV-A45T	Incluido
+TCGA-CV-A45U	Incluido
+TCGA-CV-A45V	Incluido
+TCGA-CV-A45W	Incluido
+TCGA-CV-A45X	Incluido
+TCGA-CV-A45Y	Incluido
+TCGA-CV-A45Z	Incluido
+TCGA-CV-A460	Incluido
+TCGA-CV-A461	Incluido
+TCGA-CV-A463	Incluido
+TCGA-CV-A464	Incluido
+TCGA-CV-A465	Incluido
+TCGA-CV-A468	Incluido
+TCGA-CV-A6JD	Incluido
+TCGA-CV-A6JE	Incluido
+TCGA-CV-A6JM	Incluido
+TCGA-CV-A6JN	Incluido
+TCGA-CV-A6JO	Incluido
+TCGA-CV-A6JT	Incluido
+TCGA-CV-A6JU	Incluido
+TCGA-CV-A6JY	Incluido
+TCGA-CV-A6JZ	Incluido
+TCGA-CV-A6K0	Incluido
+TCGA-CV-A6K1	Incluido
+TCGA-CV-A6K2	Incluido
+TCGA-CX-7082	Incluido
+TCGA-CX-7085	Incluido
+TCGA-CX-7086	Incluido
+TCGA-CX-7219	Incluido
+TCGA-CX-A4AQ	Incluido
+TCGA-D6-6515	Incluido
+TCGA-D6-6516	Incluido
+TCGA-D6-6517	Incluido
+TCGA-D6-6823	Incluido
+TCGA-D6-6824	Incluido
+TCGA-D6-6825	Incluido
+TCGA-D6-6826	Incluido
+TCGA-D6-6827	Incluido
+TCGA-D6-8568	Incluido
+TCGA-D6-8569	Incluido
+TCGA-D6-A4Z9	Incluido
+TCGA-D6-A4ZB	Incluido
+TCGA-D6-A6EK	Incluido
+TCGA-D6-A6EM	Incluido
+TCGA-D6-A6EN	Incluido
+TCGA-D6-A6EO	Incluido
+TCGA-D6-A6EP	Incluido
+TCGA-D6-A6EQ	Incluido
+TCGA-D6-A6ES	Incluido
+TCGA-D6-A74Q	Incluido
+TCGA-DQ-5624	Incluido
+TCGA-DQ-5625	Incluido
+TCGA-DQ-5629	Incluido
+TCGA-DQ-5630	Incluido
+TCGA-DQ-5631	Incluido
+TCGA-DQ-7588	Incluido
+TCGA-DQ-7589	Incluido
+TCGA-DQ-7590	Incluido
+TCGA-DQ-7591	Incluido
+TCGA-DQ-7592	Incluido
+TCGA-DQ-7593	Incluido
+TCGA-DQ-7594	Incluido
+TCGA-DQ-7595	Incluido
+TCGA-DQ-7596	Incluido
+TCGA-F7-7848	Incluido
+TCGA-F7-8298	Incluido
+TCGA-F7-8489	Incluido
+TCGA-F7-A50G	Incluido
+TCGA-F7-A50I	Incluido
+TCGA-F7-A50J	Incluido
+TCGA-F7-A61S	Incluido
+TCGA-F7-A61V	Incluido
+TCGA-F7-A61W	Incluido
+TCGA-F7-A620	Incluido
+TCGA-F7-A622	Incluido
+TCGA-F7-A623	Incluido
+TCGA-F7-A624	Incluido
+TCGA-H7-7774	Sin lámina en el archivo TITAN
+TCGA-H7-8501	Sin lámina en el archivo TITAN
+TCGA-H7-8502	Sin lámina en el archivo TITAN
+TCGA-H7-A6C4	Incluido
+TCGA-H7-A6C5	Incluido
+TCGA-H7-A76A	Incluido
+TCGA-HD-7229	Incluido
+TCGA-HD-7753	Incluido
+TCGA-HD-7754	Incluido
+TCGA-HD-7831	Incluido
+TCGA-HD-7832	Incluido
+TCGA-HD-7917	Incluido
+TCGA-HD-8224	Incluido
+TCGA-HD-8314	Incluido
+TCGA-HD-8634	Incluido
+TCGA-HD-8635	Incluido
+TCGA-HD-A4C1	Incluido
+TCGA-HD-A633	Incluido
+TCGA-HD-A634	Incluido
+TCGA-HD-A6HZ	Incluido
+TCGA-HD-A6I0	Incluido
+TCGA-HL-7533	Incluido
+TCGA-IQ-7630	Incluido
+TCGA-IQ-7631	Incluido
+TCGA-IQ-7632	Incluido
+TCGA-IQ-A61E	Incluido
+TCGA-IQ-A61G	Incluido
+TCGA-IQ-A61H	Incluido
+TCGA-IQ-A61I	Incluido
+TCGA-IQ-A61J	Incluido
+TCGA-IQ-A61K	Incluido
+TCGA-IQ-A61L	Incluido
+TCGA-IQ-A61O	Incluido
+TCGA-IQ-A6SG	Incluido
+TCGA-IQ-A6SH	Incluido
+TCGA-KU-A66S	Incluido
+TCGA-KU-A66T	Incluido
+TCGA-KU-A6H7	Incluido
+TCGA-KU-A6H8	Incluido
+TCGA-MT-A51W	Incluido
+TCGA-MT-A51X	Incluido
+TCGA-MT-A67A	Incluido
+TCGA-MT-A67D	Incluido
+TCGA-MT-A67F	Incluido
+TCGA-MT-A67G	Incluido
+TCGA-MT-A7BN	Incluido
+TCGA-MZ-A5BI	Sin lámina en el archivo TITAN
+TCGA-MZ-A6I9	Incluido
+TCGA-MZ-A7D7	Incluido
+TCGA-P3-A5Q5	Incluido
+TCGA-P3-A5Q6	Incluido
+TCGA-P3-A5QA	Incluido
+TCGA-P3-A5QE	Incluido
+TCGA-P3-A5QF	Incluido
+TCGA-P3-A6SW	Incluido
+TCGA-P3-A6SX	Incluido
+TCGA-P3-A6T0	Incluido
+TCGA-P3-A6T2	Incluido
+TCGA-P3-A6T3	Incluido
+TCGA-P3-A6T4	Incluido
+TCGA-P3-A6T5	Incluido
+TCGA-P3-A6T6	Incluido
+TCGA-P3-A6T7	Incluido
+TCGA-P3-A6T8	Incluido
+TCGA-QK-A64Z	Incluido
+TCGA-QK-A652	Incluido
+TCGA-QK-A6IF	Incluido
+TCGA-QK-A6IG	Incluido
+TCGA-QK-A6IH	Incluido
+TCGA-QK-A6II	Incluido
+TCGA-QK-A6IJ	Incluido
+TCGA-QK-A6V9	Incluido
+TCGA-QK-A6VB	Incluido
+TCGA-QK-A6VC	Incluido
+TCGA-QK-A8Z7	Incluido
+TCGA-QK-A8Z8	Incluido
+TCGA-QK-A8Z9	Incluido
+TCGA-QK-A8ZA	Incluido
+TCGA-QK-A8ZB	Incluido
+TCGA-QK-AA3J	Incluido
+TCGA-QK-AA3K	Incluido
+TCGA-RS-A6TO	Incluido
+TCGA-RS-A6TP	Incluido
+TCGA-T2-A6WX	Incluido
+TCGA-T2-A6WZ	Incluido
+TCGA-T2-A6X0	Incluido
+TCGA-T2-A6X2	Incluido
+TCGA-T3-A92M	Incluido
+TCGA-T3-A92N	Incluido
+TCGA-TN-A7HI	Incluido
+TCGA-TN-A7HJ	Incluido
+TCGA-TN-A7HL	Incluido
+TCGA-UF-A718	Incluido
+TCGA-UF-A719	Incluido
+TCGA-UF-A71A	Incluido
+TCGA-UF-A71B	Incluido
+TCGA-UF-A71D	Incluido
+TCGA-UF-A71E	Incluido
+TCGA-UF-A7J9	Incluido
+TCGA-UF-A7JA	Incluido
+TCGA-UF-A7JC	Incluido
+TCGA-UF-A7JD	Incluido
+TCGA-UF-A7JF	Incluido
+TCGA-UF-A7JH	Incluido
+TCGA-UF-A7JJ	Incluido
+TCGA-UF-A7JK	Incluido
+TCGA-UF-A7JO	Incluido
+TCGA-UF-A7JS	Incluido
+TCGA-UF-A7JT	Incluido
+TCGA-UF-A7JV	Incluido
+TCGA-UP-A6WW	Sin lámina en el archivo TITAN
+TCGA-WA-A7GZ	Incluido
+TCGA-WA-A7H4	Incluido

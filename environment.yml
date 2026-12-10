@@ -2,10 +2,15 @@ name: proyecto3
 channels:
   - conda-forge
 dependencies:
+  - python=3.11
   - huggingface_hub
   - numpy
   - pandas
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - h5py
+  - jupyterlab
+  - ipykernel
+  - nbconvert
   - pip
-  - python=3.11
-
-prefix: "/home/javcanelo/micromamba/envs/proyecto3"

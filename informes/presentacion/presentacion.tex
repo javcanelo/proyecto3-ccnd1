@@ -1,0 +1,308 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{colortbl}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+% ---------------------------------------------------------------- Paleta
+\definecolor{noche}{HTML}{0B132B}
+\definecolor{azul}{HTML}{3F88C5}
+\definecolor{rojo}{HTML}{E84855}
+\definecolor{naranjo}{HTML}{F9A03F}
+\definecolor{lavanda}{HTML}{F7F7FF}
+\definecolor{tinta}{HTML}{3A4256}
+\definecolor{panel}{HTML}{ECEFF7}
+
+\usetheme{default}
+\setbeamercolor{background canvas}{bg=lavanda}
+\setbeamercolor{normal text}{fg=tinta}
+\setbeamercolor{frametitle}{fg=noche}
+\setbeamercolor{title}{fg=lavanda}
+\setbeamercolor{subtitle}{fg=naranjo}
+\setbeamercolor{author}{fg=lavanda}
+\setbeamercolor{date}{fg=lavanda!70}
+\setbeamercolor{structure}{fg=azul}
+\setbeamercolor{block title}{fg=noche,bg=panel}
+\setbeamercolor{block body}{fg=tinta,bg=panel}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{\color{azul}$\blacktriangleright$}
+\setbeamertemplate{frametitle}{\vspace{0.4cm}\insertframetitle\par\vspace{-0.1cm}{\color{azul}\rule{1.2cm}{2pt}}}
+\setbeamertemplate{footline}{\hfill{\color{tinta!60}\scriptsize\insertframenumber\hspace{0.5cm}}\vspace{0.3cm}}
+\graphicspath{{../final/figuras/}}
+\tikzset{
+  caja/.style={rectangle, rounded corners, draw=#1, fill=panel, line width=1pt, align=center, font=\footnotesize, text=noche},
+  fl/.style={-{Stealth[length=2mm]}, thick, draw=tinta}}
+
+% Cifra grande con texto
+\newcommand{\cifra}[3][azul]{%
+  \begin{minipage}[t]{\linewidth}{\color{#1}\rule[-0.9cm]{3pt}{1.2cm}}\hspace{6pt}%
+  \begin{minipage}[t]{0.85\linewidth}\raggedright{\color{noche}\Large\bfseries #2}\\[2pt]{\footnotesize #3}\end{minipage}\end{minipage}}
+% Tarjeta
+\newcommand{\tarjeta}[3][azul]{%
+  \begin{beamercolorbox}[wd=\linewidth,sep=6pt]{block body}{\color{#1}\rule{\dimexpr\linewidth-12pt\relax}{2pt}}\par\vspace{3pt}{\color{noche}\bfseries #2}\par\vspace{2pt}{\footnotesize\raggedright #3\par}\end{beamercolorbox}}
+
+\title{Predicción de la amplificación de \textit{CCND1} desde embeddings TITAN de láminas H\&E}
+\subtitle{Carcinoma escamoso de cabeza y cuello en TCGA-HNSC}
+\author{Javiera Canelo\\[2pt]{\small Bioinformática II · Magíster en Informática Médica, Universidad de Chile}}
+\date{Diciembre 2026}
+
+\begin{document}
+
+% ================================================================ 1
+{\setbeamercolor{background canvas}{bg=noche}
+\begin{frame}[plain]
+\vfill
+{\color{naranjo}\footnotesize\bfseries BIOINFORMÁTICA II · PROYECTO 3}\\[10pt]
+{\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle}\\[10pt]
+{\color{lavanda!80}\large\insertsubtitle}\\[1.2cm]
+{\color{lavanda!70}\small Javiera Canelo · Magíster en Informática Médica, Universidad de Chile · Diciembre 2026}
+\vfill
+\end{frame}}
+
+% ================================================================ 2
+\begin{frame}{CCND1 y el amplicón 11q13 en cabeza y cuello}
+\begin{columns}[T]
+\column{0.32\textwidth}\tarjeta{Frecuente}{Amplificada en cerca de un cuarto de los tumores de TCGA-HNSC, sobre todo HPV negativos, con frecuencia variable según el subsitio.}
+\column{0.32\textwidth}\tarjeta[naranjo]{Relevante}{Se asocia a metástasis linfonodal en cavidad oral, peor pronóstico y menor infiltración inmune.}
+\column{0.32\textwidth}\tarjeta[rojo]{Difícil de medir}{La IHC de ciclina D1 no distingue amplificación de sobreexpresión. Detectarla exige FISH o secuenciación.}
+\end{columns}
+\vfill
+{\scriptsize\color{tinta!70} Cancer Genome Atlas Network, 2015 · Hanken et al., 2014 · Noorlag et al., 2015 · Chen et al., 2020 · Miyamoto et al., 2003}
+\end{frame}
+
+% ================================================================ 3
+\begin{frame}{Pregunta e hipótesis}
+{\color{rojo}\rule[-1.2cm]{4pt}{1.5cm}}\hspace{10pt}\begin{minipage}[t]{0.9\textwidth}\color{noche}\Large\bfseries ¿Hasta qué punto los embeddings de TITAN predicen la amplificación de \textit{CCND1}, más allá del subsitio anatómico?\end{minipage}
+\vspace{0.8cm}
+\begin{columns}[T]
+\column{0.32\textwidth}\tarjeta{Hipótesis}{Un clasificador simple sobre los embeddings supera a la clase mayoritaria y a un modelo que solo conoce el subsitio.}
+\column{0.32\textwidth}\tarjeta[noche]{Unidad de análisis}{El paciente. Sus láminas se promedian y quedan en la misma partición.}
+\column{0.32\textwidth}\tarjeta[rojo]{Etiqueta}{Amplificado si GISTIC2 vale +2. Alteración de número de copias, no mutación puntual.}
+\end{columns}
+\end{frame}
+
+% ================================================================ 4
+\begin{frame}{Tres fuentes unidas por paciente}
+\begin{columns}[T]
+\column{0.42\textwidth}
+\tarjeta{Embeddings TITAN}{11.658 láminas de TCGA, 768 dimensiones, publicados por los autores en Hugging Face.}\vspace{4pt}
+\tarjeta[naranjo]{Número de copias}{GISTIC2 por gen, UCSC Xena, versión 2017-09-08, 522 pacientes.}\vspace{4pt}
+\tarjeta[noche]{Clínica}{Matriz clínica de Xena. Subsitio, grado, estadio, tabaquismo y HPV.}
+\column{0.55\textwidth}
+\centering\includegraphics[width=\textwidth,height=0.52\textheight,keepaspectratio]{fig1_flujo.png}\\[6pt]
+\cifra[rojo]{444 pacientes}{106 amplificados (23,9\,\%), 466 láminas. 78 excluidos por no tener lámina.}
+\end{columns}
+\end{frame}
+
+% ================================================================ 5
+\begin{frame}{De la lámina a un vector por paciente}
+\centering
+\begin{tikzpicture}[node distance=0.35cm, every node/.append style={minimum height=1.1cm, text width=2.1cm}]
+\node[caja=azul] (a) {\textbf{Lámina H\&E}\\diagnóstica};
+\node[caja=azul, right=of a] (b) {\textbf{CONCH v1.5}\\parches};
+\node[caja=azul, right=of b] (c) {\textbf{TITAN}\\lámina completa};
+\node[caja=naranjo, right=of c] (d) {\textbf{768 dim.}\\promedio por paciente};
+\node[caja=rojo, right=of d] (e) {\textbf{Regresión logística}\\L2, balanceada};
+\draw[fl] (a) -- (b); \draw[fl] (b) -- (c); \draw[fl] (c) -- (d); \draw[fl] (d) -- (e);
+\end{tikzpicture}
+\vspace{0.7cm}
+\begin{columns}[T]
+\column{0.32\textwidth}\tarjeta{Sin TCGA en el preentrenamiento}{Mass-340K (Brigham and Women's y Massachusetts General) y GTEx.}
+\column{0.32\textwidth}\tarjeta[naranjo]{Embeddings precomputados}{Licencia CC-BY-NC-ND 4.0. No se reprocesaron láminas ni se reentrenó el modelo.}
+\column{0.32\textwidth}\tarjeta[rojo]{Lo que no se sabe}{Selección de tiles y control de calidad del archivo no documentados.}
+\end{columns}
+\vfill{\scriptsize\color{tinta!70} Ding et al., 2025, Nature Medicine}
+\end{frame}
+
+% ================================================================ 6
+\begin{frame}{Control de calidad}
+\centering\includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{fig2_qc.png}
+\vspace{0.3cm}
+\begin{columns}[T]
+\column{0.24\textwidth}\cifra{0}{valores faltantes y ningún duplicado en la cohorte}
+\column{0.24\textwidth}\cifra{7}{láminas con norma atípica, conservadas}
+\column{0.24\textwidth}\cifra[naranjo]{0,91 · 0,72}{similitud mismo paciente y distinto paciente}
+\column{0.24\textwidth}\cifra[rojo]{97--100\,\%}{coamplifican CTTN, FGF19 y ANO1}
+\end{columns}
+\end{frame}
+
+% ================================================================ 7
+\begin{frame}{Separación por paciente antes de cualquier ajuste}
+\centering
+\begin{tikzpicture}[every node/.append style={text width=5.6cm, minimum height=0.9cm}]
+\node[caja=noche, text width=11cm] (coh) at (3.2,0) {\textbf{Cohorte final, 444 pacientes (106 amplificados)}\\Partición única 75/25 estratificada por etiqueta y subsitio, semilla 2026};
+\node[caja=azul] (ent) at (0,-1.6) {\textbf{Entrenamiento} · 333 pacientes, 80 positivos};
+\node[caja=naranjo] (cv) at (0,-3.0) {\textbf{CV externa 5 × 10}\\estratificada y agrupada por centro};
+\node[caja=azul] (in) at (0,-4.4) {\textbf{CV interna de 5 pliegues}\\estandarización, PCA, $C$ y umbral};
+\node[caja=rojo, text width=4.2cm] (pru) at (6.6,-1.6) {\textbf{Prueba} · 111 pacientes, 26 positivos};
+\node[caja=rojo, text width=4.2cm] (fin) at (6.6,-4.4) {\textbf{Evaluación única}\\IC 95\,\% por bootstrap};
+\draw[fl] (coh.south -| ent.north) -- (ent.north);
+\draw[fl] (coh.south -| pru.north) -- (pru.north);
+\draw[fl] (ent) -- (cv); \draw[fl] (cv) -- (in);
+\draw[fl] (pru) -- node[right, font=\scriptsize, text width=1.2cm, minimum height=0pt]{sellada} (fin);
+\draw[fl, dashed] (in) -- node[below, font=\scriptsize, text width=2.2cm, minimum height=0pt]{modelo elegido} (fin);
+\end{tikzpicture}
+\end{frame}
+
+% ================================================================ 8
+\begin{frame}{Los embeddings se ordenan por centro y subsitio}
+\centering\includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{fig3_pca.png}
+\vspace{0.4cm}
+\begin{columns}[T]
+\column{0.3\textwidth}\cifra{9 de 10}{primeros componentes asociados con el centro}
+\column{0.3\textwidth}\cifra[naranjo]{6 de 10}{asociados con el subsitio}
+\column{0.3\textwidth}\cifra[rojo]{2 de 10}{asociados con CCND1}
+\end{columns}
+\end{frame}
+
+% ================================================================ 9
+\begin{frame}{Validación cruzada 5 × 10 en entrenamiento}
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+\textbf{Modelo} & \textbf{n (positivos)} & \textbf{AUROC (DE)} & \textbf{AUPRC} \\
+\midrule
+Clase mayoritaria & 333 (80) & 0,50 (0,00) & 0,24 \\
+Subsitio & 333 (80) & 0,55 (0,06) & 0,30 \\
+\rowcolor{azul!15}\textbf{TITAN} & 333 (80) & \textbf{0,62 (0,06)} & \textbf{0,38} \\
+TITAN + subsitio & 333 (80) & 0,63 (0,06) & 0,38 \\
+TITAN, PCA 90\,\% & 333 (80) & 0,63 (0,07) & 0,39 \\
+TITAN, solo cavidad oral & 210 (46) & 0,66 (0,10) & 0,42 \\
+TITAN, sin ganancia +1 en negativos & 267 (80) & 0,68 (0,06) & 0,51 \\
+{\color{tinta!70}Control positivo, laringe frente a cavidad oral} & {\color{tinta!70}287 (77)} & {\color{tinta!70}0,90 (0,04)} & {\color{tinta!70}0,77} \\
+\bottomrule
+\end{tabular}\\[0.5cm]
+\normalsize Permutación \textbf{p = 0,01}\\[2pt] TITAN + subsitio mejora al subsitio en el \textbf{84\,\%} de los pliegues
+\end{frame}
+
+% ================================================================ 10
+\begin{frame}{La señal no depende de haber visto el centro}
+\centering\includegraphics[width=0.9\textwidth]{fig6_centro_umbral.png}
+\vspace{0.3cm}
+\begin{columns}[T]
+\column{0.3\textwidth}\cifra{0,62 → 0,63}{AUROC de TITAN, estratificada frente a agrupada por centro}
+\column{0.3\textwidth}\cifra[naranjo]{0,90 → 0,89}{control positivo, sin caída}
+\column{0.3\textwidth}\cifra[rojo]{26 centros}{MD Anderson aporta 133 pacientes, el 30\,\%}
+\end{columns}
+\end{frame}
+
+% ================================================================ 11
+\begin{frame}{Evaluación única en prueba (111 pacientes, 26 amplificados)}
+\begin{columns}[T]
+\column{0.24\textwidth}\cifra{0,63}{AUROC, IC 95\,\% 0,50 a 0,74}
+\column{0.24\textwidth}\cifra{0,36}{AUPRC, frente a 0,23 al azar}
+\column{0.24\textwidth}\cifra[naranjo]{0,73 · 0,47}{sensibilidad y especificidad}
+\column{0.24\textwidth}\cifra[rojo]{0,85 · 0,30}{VPN y VPP}
+\end{columns}
+\vspace{0.3cm}
+\centering\includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{fig7_prueba.png}\\[0.2cm]
+\small Ventaja sobre el subsitio \textbf{+0,05} (IC 95\,\% $-$0,11 a 0,20), no significativa · control positivo en prueba \textbf{0,90}
+\end{frame}
+
+% ================================================================ 12
+\begin{frame}{El modelo separa tumores neutros de alterados}
+\centering\includegraphics[width=\textwidth,height=0.42\textheight,keepaspectratio]{fig8_errores.png}
+\vspace{0.3cm}
+\begin{columns}[T]
+\column{0.3\textwidth}\cifra{0,27}{mediana de probabilidad con CCND1 neutro}
+\column{0.3\textwidth}\cifra[naranjo]{0,47 · 0,45}{con pérdida ($-$1) y ganancia baja (+1)}
+\column{0.3\textwidth}\cifra[rojo]{0,48}{amplificados (+2); AUROC +2 frente a +1 de 0,56}
+\end{columns}
+\vspace{0.3cm}
+{\small Entre los no amplificados la probabilidad sube con el \textbf{grado} (p = 0,003), el estadio y el tabaquismo.}
+\end{frame}
+
+% ================================================================ 13
+\begin{frame}{TITAN predice mejor la inestabilidad genómica que CCND1}
+\centering\includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{fig9_exploracion.png}
+\vspace{0.3cm}
+\begin{columns}[T]
+\column{0.3\textwidth}\cifra{0,73 · 0,64}{AUROC para carga alta de alteraciones y para CCND1}
+\column{0.3\textwidth}\cifra[naranjo]{0,66 · 0,68}{carga sola y TITAN con carga}
+\column{0.3\textwidth}\cifra[rojo]{0,59}{TITAN dentro de tumores con carga alta}
+\end{columns}
+\end{frame}
+
+% ================================================================ 14
+{\setbeamercolor{background canvas}{bg=noche}
+\begin{frame}[plain]
+\vfill
+{\color{naranjo}\footnotesize\bfseries INTERPRETACIÓN BIOLÓGICA}\\[12pt]
+{\color{lavanda}\LARGE\bfseries TITAN captura un fenotipo de {\color{naranjo}grado e inestabilidad genómica}. La amplificación de \textit{CCND1} se detecta de rebote.}\\[0.8cm]
+{\color{lavanda!80}\normalsize En HNSCC la amplificación de 11q13 se concentra en tumores HPV negativos con muchas alteraciones de número de copias. La aneuploidía se asocia a más proliferación y menos infiltración leucocitaria, rasgos visibles en la H\&E.}\\[0.6cm]
+{\color{lavanda!60}\scriptsize Cancer Genome Atlas Network, 2015 · Taylor et al., 2018 · Kather et al., 2020}
+\vfill
+\end{frame}}
+
+% ================================================================ 15
+\begin{frame}{Sesgos y limitaciones}
+\small
+\begin{tabular}{p{3.4cm}p{9.6cm}}
+\toprule
+\textbf{Fuente} & \textbf{Qué se hizo y qué queda abierto} \\
+\midrule
+Efecto de centro & Validación agrupada sin caída, pero la prueba tiene solo centros vistos \\
+Calidad de imagen & Solo vía norma de embeddings; tiles de TITAN no documentados \\
+Desbalance & 24\,\% de positivos, AUPRC frente a prevalencia, IC amplios \\
+Calidad de la etiqueta & Frontera +1 y +2 de GISTIC2, pureza tumoral, amplicón completo \\
+Lámina frente a ADN & ADN de tejido congelado, lámina de parafina de otro fragmento \\
+Preentrenamiento & TITAN no usó TCGA \\
+Generalización & Sin cohorte externa, HPV faltante en cerca del 80\,\% \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+% ================================================================ 16
+\begin{frame}{Conclusión}
+\begin{columns}[T]
+\column{0.32\textwidth}\tarjeta{Señal real y reproducible}{AUROC 0,63 en prueba, igual en validación cruzada y por centro.}
+\column{0.32\textwidth}\tarjeta[naranjo]{Sin ventaja clara}{No supera de forma significativa al subsitio. Sin utilidad clínica demostrada.}
+\column{0.32\textwidth}\tarjeta[rojo]{Refleja inestabilidad}{Sigue la carga global de alteraciones más que el amplicón 11q13.}
+\end{columns}
+\vspace{0.6cm}
+{\color{noche}\bfseries Trabajo futuro}
+\begin{itemize}\small
+\item Comparar TITAN con el promedio de sus propios parches CONCH v1.5
+\item Probar modelos sin TCGA en el preentrenamiento, como UNI o Virchow2
+\item Atención sobre parches para ver qué regiones sostienen la predicción
+\end{itemize}
+\end{frame}
+
+% ================================================================ 17
+\begin{frame}{Reproducibilidad}
+\begin{columns}[T]
+\column{0.32\textwidth}\tarjeta{Código}{Siete notebooks de Python autocontenidos, ejecutados en orden.}
+\column{0.32\textwidth}\tarjeta[naranjo]{Ejecución}{Local o en Kutral con sbatch. micromamba y environment.yml. Semilla 2026.}
+\column{0.32\textwidth}\tarjeta[noche]{Informe}{R Markdown que lee las cifras y tablas exportadas por los notebooks.}
+\end{columns}
+\vspace{0.4cm}
+\begin{columns}[T]
+\column{0.49\textwidth}\tarjeta[rojo]{Datos documentados}{README con fuentes, versiones, descarga y parámetros. Diccionario, exclusiones y partición en metadata/.}
+\column{0.49\textwidth}\tarjeta{Fuera de Git}{Embeddings TITAN y datos crudos, por licencia y tamaño.}
+\end{columns}
+\vfill\centering{\color{azul}\small github.com/javcanelo/proyecto3-ccnd1}
+\end{frame}
+
+% ================================================================ 18
+{\setbeamercolor{background canvas}{bg=noche}
+\begin{frame}[plain]
+\vfill
+{\color{naranjo}\footnotesize\bfseries GRACIAS}\par\vspace{6pt}
+{\color{lavanda}\Huge\bfseries Preguntas}\par\vspace{0.8cm}
+{\color{lavanda!65}\scriptsize\raggedright
+Cancer Genome Atlas Network (2015). Comprehensive genomic characterization of head and neck squamous cell carcinomas. \textit{Nature, 517}, 576--582.\\[3pt]
+Ding, T., et al. (2025). A multimodal whole-slide foundation model for pathology. \textit{Nature Medicine}.\\[3pt]
+Howard, F.~M., et al. (2021). The impact of site-specific digital histology signatures on deep learning model accuracy and bias. \textit{Nature Communications, 12}, 4423.\\[3pt]
+Kather, J.~N., et al. (2020). Pan-cancer image-based detection of clinically actionable genetic alterations. \textit{Nature Cancer, 1}, 789--799.\\[3pt]
+Mermel, C.~H., et al. (2011). GISTIC2.0 facilitates sensitive and confident localization of the targets of focal somatic copy-number alteration in human cancers. \textit{Genome Biology, 12}, R41.\\[3pt]
+Taylor, A.~M., et al. (2018). Genomic and functional approaches to understanding cancer aneuploidy. \textit{Cancer Cell, 33}, 676--689.\par}
+\vfill
+\end{frame}}
+
+\end{document}

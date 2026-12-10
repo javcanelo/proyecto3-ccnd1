@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2cm]{geometry}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[section]{placeins}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[round]{natbib}
+\usepackage{hyperref}
+
+\definecolor{noche}{HTML}{0B132B}
+\definecolor{azul}{HTML}{3F88C5}
+\definecolor{rojo}{HTML}{E84855}
+\definecolor{naranjo}{HTML}{F9A03F}
+\definecolor{lavanda}{HTML}{F7F7FF}
+
+\hypersetup{colorlinks=true, linkcolor=azul, citecolor=azul, urlcolor=azul}
+\titleformat{\section}{\normalfont\large\bfseries\color{noche}}{\textcolor{azul}{\thesection}}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{3pt}
+\captionsetup{labelfont={bf,color=azul}, font=small}
+\arrayrulecolor{noche}
+\setlist{nosep,leftmargin=*}
+\setlength{\parskip}{4pt}
+\setlength{\bibhang}{1.27cm}
+\setlength{\bibsep}{3pt}
+\graphicspath{{figuras/}}
+\emergencystretch=2em
+
+\input{cifras.tex}
+\input{cifras_centro.tex}
+
+\title{\vspace{-1.2cm}\color{noche}\textbf{Predicción de la amplificación de \textit{CCND1} (11q13) desde embeddings TITAN de láminas H\&E en TCGA-HNSC}\\[4pt]
+\large\color{azul} Entrega parcial 2: análisis preliminar}
+\author{Javiera Canelo\\ Bioinformática II, Magíster en Informática Médica, Universidad de Chile}
+\date{Diciembre 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.9cm}
+
+\section{Objetivo, datos y organización del análisis}
+
+El objetivo de clasificación es la amplificación focal de \textit{CCND1} en 11q13, una alteración de número de copias y no una mutación puntual. No figura entre los ejemplos del enunciado (MSI, WGD, cromotripsis o una mutación recurrente), pero cumple sus requisitos, porque la etiqueta es pública y documentada (GISTIC2 \textit{thresholded by genes}, UCSC Xena, versión 2017-09-08), ambas clases están bien representadas (\nPos{} positivos de \nFinal, \prevalencia) y es una de las alteraciones más frecuentes del carcinoma escamoso de cabeza y cuello. Ningún paciente sin resultado de número de copias se clasificó como negativo, sino que se excluyó.
+
+Los embeddings provienen de TITAN \citep{titan2025}, un modelo fundacional multimodal de lámina completa que agrega características de parches extraídas con CONCH v1.5 y entrega un vector de 768 dimensiones por lámina. Se usó el archivo \texttt{TCGA\_TITAN\_features.pkl} publicado por sus autores en el repositorio \texttt{MahmoodLab/TITAN} de Hugging Face, con licencia CC-BY-NC-ND 4.0 de uso académico. TITAN se preentrenó con Mass-340K, una colección privada de los hospitales Brigham and Women's y Massachusetts General a la que se suman láminas públicas de GTEx, sin usar TCGA, lo que reduce el riesgo de solapamiento con el preentrenamiento. La selección de tiles y el control de calidad aplicados al generar el archivo no están documentados junto a él, lo que se declara como limitación.
+
+El análisis se organizó en cuatro notebooks de Jupyter autocontenidos que se ejecutan en orden, para la referencia y el control de calidad, la partición y la exploración, los modelos preliminares, y el efecto de centro con el umbral de decisión. Corren igual en local y en Kutral, donde \texttt{kutral\_entrega2.sbatch} los ejecuta con \texttt{nbconvert} y guarda una copia en HTML con todas las salidas. La referencia integra a nivel de paciente los embeddings, la matriz GISTIC2 \citep{gistic2011} y la matriz clínica de UCSC Xena \citep{xena2020}, y los modelos se ajustan con scikit-learn \citep{sklearn2011}. Las cifras de este informe se exportan automáticamente desde los notebooks, los datos crudos quedan fuera de Git y \texttt{metadata/} versiona la cohorte, las exclusiones, la partición y un diccionario de datos. Todas las operaciones aleatorias usan la semilla \semilla.
+
+\section{Control de calidad y exclusiones}
+
+De los \nGistic{} pacientes con número de copias, \nSinLamina{} no tienen lámina en el archivo de embeddings y se excluyeron, mientras que todos los restantes tenían una lámina diagnóstica de tumor primario y subsitio registrado. La cohorte final reúne \nFinal{} pacientes, \nPos{} de ellos con amplificación (\prevalencia), representados por \nLaminasCoh{} láminas que se promedian por paciente (Figura~\ref{fig:qc}a). Cada exclusión queda registrada con su motivo en \texttt{metadata/exclusiones.tsv}.
+
+En los embeddings no hay valores faltantes ni infinitos. Al marcar como atípicas las láminas cuya norma se aleja más de cuatro desviaciones robustas de la mediana se identificaron \nAtipicas{} láminas, que se conservan en el análisis pero quedan listadas para revisión. El archivo completo contiene \nGruposDup{} grupos de embeddings idénticos, ninguno de ellos en la cohorte. Las láminas de un mismo paciente son mucho más parecidas entre sí (similitud coseno mediana \cosMismo) que las de pacientes distintos (\cosOtro), y en el \vecinoMismo{} de los casos la lámina más cercana pertenece al mismo paciente, lo que respalda el promedio como regla de agregación (Figura~\ref{fig:qc}c).
+
+La etiqueta mantuvo su coherencia biológica, con coamplificación de \textit{CTTN} en el \coampCTTN, de \textit{FGF19} en el \coampFGF{} y de \textit{ANO1} en el \coampANO{} de los casos positivos. Entre los negativos hay \nGananciaBaja{} pacientes con ganancia de bajo nivel ($+1$), que se excluirán en el análisis de sensibilidad. La cohorte proviene de \nCentros{} centros (\textit{tissue source site}, TSS), mayoritariamente estadounidenses, y solo MD Anderson Cancer Center aporta 133 pacientes, seguido por la Universidad de Pittsburgh (59) y el University Health Network de Toronto (36). Los \nCentrosDiez{} centros con diez o más pacientes concentran \nPacCentrosDiez{} de ellos. La proporción de amplificados no difirió entre centros (prueba $\chi^2$, $p$ \pCentroCCND), pero la composición por subsitio sí lo hizo ($p$ \pCentroSub), y los pacientes de un mismo centro tienen embeddings algo más similares entre sí que los de centros distintos (similitud mediana \cosMismoCentro{} frente a \cosDistCentro, $p$ \pCentroCos), lo que confirma que existe una huella de centro que debe considerarse en la validación \citep{howard2021}.
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{0.36\textwidth}\centering
+\includegraphics[width=\linewidth]{fig1_flujo.png}\\[-2pt]{\small\textbf{a}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.62\textwidth}\centering
+\includegraphics[width=\linewidth]{fig2_qc.png}
+\end{minipage}
+\caption{Control de calidad. (a) Flujo de pacientes y exclusiones. (b) Norma de los embeddings por lámina, con los límites de cuatro desviaciones robustas. (c) Similitud entre láminas del mismo paciente y de pacientes distintos. (d) Pacientes por centro de origen y estado de \textit{CCND1}.}
+\label{fig:qc}
+\end{figure}
+
+\section{Esquema de separación de pacientes}
+
+La unidad de partición es el paciente, de modo que todas sus láminas quedan siempre del mismo lado. La cohorte se dividió una sola vez en entrenamiento (\nEnt{} pacientes, \posEnt{} positivos, \prevEnt) y prueba (\nPru{} pacientes, \posPru{} positivos, \prevPru), estratificando por etiqueta y subsitio (Tabla~\ref{tab:part}). El conjunto de prueba permanece sellado hasta la evaluación final, y todo lo que se reporta en este informe proviene exclusivamente del conjunto de entrenamiento. Dentro de él, la estandarización, la reducción de dimensión y la elección del hiperparámetro $C$ se ajustan en una validación cruzada interna anidada dentro de cada pliegue externo (Figura~\ref{fig:esquema}). Como la partición no se hizo por centro, \centrosComp{} centros aparecen en ambos conjuntos y el \pruCentroVisto{} de los pacientes de prueba proviene de un centro presente en entrenamiento, por lo que en la sección siguiente se repite la validación agrupando por centro.
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[c]{0.56\textwidth}\centering
+\begin{tikzpicture}[
+  box/.style={rectangle, draw, rounded corners, align=center, font=\footnotesize, text=noche, inner sep=3pt, line width=0.7pt},
+  arr/.style={-{Stealth[length=1.6mm]}, thick, draw=noche}]
+\node[box, fill=azul!15, draw=azul, text width=6.6cm] (coh) at (1.5,0) {Cohorte final, \nFinal{} pacientes (\nPos{} amplificados)};
+\node[box, fill=lavanda, draw=noche, text width=4.1cm] (ent) at (0,-1.3) {\textbf{Entrenamiento} (75\,\%)\\\nEnt{} pacientes, \posEnt{} positivos};
+\node[box, fill=rojo!12, draw=rojo, text width=2.4cm] (pru) at (3.9,-1.3) {\textbf{Prueba} (25\,\%)\\\nPru{} pacientes\\\posPru{} positivos};
+\node[box, fill=naranjo!20, draw=naranjo, text width=4.1cm] (cv) at (0,-2.7) {CV externa estratificada\\5 pliegues $\times$ \reps{} repeticiones};
+\node[box, fill=lavanda, draw=noche, text width=4.1cm] (in) at (0,-4.0) {CV interna de 5 pliegues\\estandarización, PCA y $C$};
+\node[box, fill=rojo!12, draw=rojo, text width=2.4cm] (fin) at (3.9,-4.0) {Evaluación única\\(entrega final)};
+\draw[arr] (coh.south -| ent.north) -- (ent.north);
+\draw[arr] (coh.south -| pru.north) -- (pru.north);
+\draw[arr] (ent) -- (cv); \draw[arr] (cv) -- (in);
+\draw[arr] (pru) -- node[right, font=\scriptsize, align=left]{sellada} (fin);
+\draw[arr, dashed] (in) -- (fin);
+\end{tikzpicture}
+\caption{Esquema de separación por paciente.}
+\label{fig:esquema}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\textwidth}\centering
+\captionof{table}{Pacientes por partición y subsitio.}
+\label{tab:part}
+\small
+\begin{tabular}{lcccc}
+\toprule
+\rowcolor{azul!15}
+ & \multicolumn{2}{c}{\textbf{Entrenam.}} & \multicolumn{2}{c}{\textbf{Prueba}} \\
+\rowcolor{azul!15}
+\textbf{Subsitio} & n & \textcolor{rojo}{amp.} & n & \textcolor{rojo}{amp.} \\
+\midrule
+\csname @@input\endcsname tab_particion.tex
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{figure}
+
+\section{Resultados preliminares}
+
+En el análisis de componentes principales ajustado en entrenamiento, el primer componente explica el \varPCuno{} de la varianza y el segundo el \varPCdos, y los primeros 50 componentes acumulan el \varCincuenta. De los diez primeros componentes, \pcsCCND{} se asocian con el estado de \textit{CCND1}, \pcsSub{} con el subsitio y \pcsCentro{} con el centro ($p < 0{,}05$ sin corrección), de modo que la estructura principal de los embeddings refleja más el centro y el subsitio que la amplificación, y en el plano de los dos primeros componentes los amplificados no se separan (Figura~\ref{fig:explo}).
+A nivel univariado, \dimsCCND{} de las 768 dimensiones se asocian con la amplificación tras la corrección de Benjamini y Hochberg ($q < 0{,}05$), frente a \dimsSub{} dimensiones asociadas con la diferencia entre laringe y cavidad oral, por lo que la señal univariada de la amplificación es débil y difusa, mientras que la del control positivo es amplia.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_pca.png}\\[2pt]
+\includegraphics[width=0.72\textwidth]{fig4_univariado.png}
+\caption{Exploración en entrenamiento. Arriba, varianza explicada y proyección en los dos primeros componentes según estado de \textit{CCND1}, subsitio y centro. Abajo, distribución del AUROC univariado de las 768 dimensiones frente a etiquetas permutadas, para la amplificación (a) y para el control positivo (b).}
+\label{fig:explo}
+\end{figure}
+
+En la validación cruzada repetida (Tabla~\ref{tab:cv}, Figura~\ref{fig:modelos}), el modelo con embeddings TITAN alcanzó un AUROC medio de \aucTitan{} (DE \aucDETitan) y un AUPRC de \auprcTitan, frente a un AUROC de \aucSub{} y un AUPRC de \auprcSub{} del modelo basado solo en subsitio. Agregar el subsitio a los embeddings modificó el AUROC en \deltaAUC{} respecto del modelo de subsitio (percentiles 2,5 y 97,5 entre pliegues de $\deltaInf$ y $\deltaSup$), con mejora en el \fracMejor{} de los pliegues. En la prueba de permutación con $C$ fijo, el AUROC observado de \permAUC{} se comparó con una media nula de \permNulo{} en \nPerm{} permutaciones ($p$ \permP). El control positivo, que distingue laringe de cavidad oral con los mismos embeddings, obtuvo un AUROC de \aucControl, lo que indica que el flujo recupera señal morfológica cuando esta existe y que el desempeño modesto frente a \textit{CCND1} no se explica por una falla técnica. El AUROC subió a \aucSinUno{} al excluir de los negativos los casos con ganancia de bajo nivel y a \aucOral{} en cavidad oral, lo que sugiere que parte del error proviene de la frontera entre $+1$ y $+2$ de GISTIC2 más que de los embeddings.
+
+Al repetir la validación agrupando por centro, de modo que el modelo prediga siempre en centros que no vio, el AUROC de TITAN fue de \aucTitanCentro{} frente a \aucTitan{} en la validación estratificada, el del control positivo de \aucControlCentro{} frente a \aucControl{} y el del modelo de subsitio de \aucSubCentro{} (Figura~\ref{fig:centro}a). La ausencia de una caída apreciable indica que, aunque los embeddings agrupan por centro, la señal asociada a la amplificación no depende de haber visto el mismo centro durante el entrenamiento, lo que reduce la preocupación de que el modelo esté aprendiendo el hospital en vez de la biología.
+Con un umbral elegido por el índice de Youden en una validación interna, y aplicado sin ver los pacientes evaluados, TITAN alcanzó una sensibilidad de \sensTitan{} y una especificidad de \espTitan{}, con \cmVP{} verdaderos positivos, \cmFN{} falsos negativos, \cmFP{} falsos positivos y \cmVN{} verdaderos negativos (Figura~\ref{fig:centro}b). El valor predictivo positivo de \vppTitan{} y el negativo de \vpnTitan{} muestran que, con este nivel de discriminación, el modelo serviría a lo sumo para descartar casos y no para identificar la amplificación, lo que es coherente con una predicción exploratoria sin utilidad clínica demostrada.
+
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Desempeño en validación cruzada estratificada 5 $\times$ \reps{} dentro de entrenamiento. AUROC y AUPRC como media (desviación estándar) entre pliegues; AUROC agregado calculado sobre las predicciones fuera de pliegue.}
+\label{tab:cv}
+\begin{tabular}{lccccc}
+\toprule
+\rowcolor{azul!15}
+\textbf{Modelo} & \textbf{n (positivos)} & \textbf{AUROC} & \textbf{AUROC agregado} & \textbf{AUPRC} & \textbf{Prevalencia} \\
+\midrule
+\csname @@input\endcsname tab_cv.tex
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig5_modelos.png}
+\caption{Modelos preliminares en entrenamiento. (a) Curvas ROC y (b) curvas de precisión y sensibilidad de una repetición de la validación cruzada. (c) AUROC de cada pliegue para todos los modelos.}
+\label{fig:modelos}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{fig6_centro_umbral.png}
+\caption{Efecto de centro y umbral en entrenamiento. (a) AUROC por pliegue con validación estratificada y agrupada por centro. (b) Matriz de confusión de TITAN con umbral de Youden elegido en una validación interna.}
+\label{fig:centro}
+\end{figure}
+
+\section{Revisión del alcance y plan de análisis final}
+
+La pregunta y la unidad de análisis se mantienen, aunque los resultados se interpretarán como predicción del amplicón 11q13 completo y no de \textit{CCND1} aislado, dado el grado de coamplificación observado. El estado HPV seguirá fuera del modelo por su alto porcentaje de datos faltantes, y la ausencia de una cohorte externa con embeddings TITAN impide una validación externa, lo que se declarará como limitación. Para la entrega final se plantea lo siguiente.
+
+\begin{enumerate}
+  \item Elegir el modelo final entre TITAN, TITAN con subsitio y TITAN con PCA según el AUROC en validación cruzada, reajustarlo en todo el conjunto de entrenamiento y fijar el umbral de decisión con las predicciones fuera de pliegue, mediante el índice de Youden.
+  \item Evaluar una única vez en el conjunto de prueba con AUROC, AUPRC, sensibilidad, especificidad y matriz de confusión, con intervalos de confianza del 95\,\% por bootstrap de 1.000 réplicas, incluyendo la diferencia pareada de AUROC frente al modelo de subsitio.
+  \item Reportar junto al resultado en prueba la validación agrupada por centro, porque todos los pacientes de prueba provienen de centros presentes en entrenamiento y la prueba por sí sola sobrestimaría la generalización \citep{howard2021}.
+  \item Mantener los análisis de subgrupo en cavidad oral y de sensibilidad sin los casos $+1$, y agregar una curva de calibración del modelo final y un análisis de errores por subsitio y por valor de GISTIC2.
+  \item Si se consiguen embeddings de otro modelo fundacional para las mismas láminas, compararlos con TITAN con exactamente el mismo flujo y la misma partición.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\small
+
+\bibitem[Ding et~al.(2025)]{titan2025}
+Ding, T., Wagner, S.~J., Song, A.~H., Chen, R.~J., Lu, M.~Y., Zhang, A., Vaidya, A.~J., Jaume, G., Shaban, M., Kim, A., Williamson, D.~F.~K., Robertson, H., Chen, B., Almagro-Pérez, C., Doucet, P., Sahai, S., Chen, C., Chen, C.~S., Komura, D., \ldots{} Mahmood, F. (2025). A multimodal whole-slide foundation model for pathology. \textit{Nature Medicine}. \url{https://doi.org/10.1038/s41591-025-03982-3}
+
+\bibitem[Goldman et~al.(2020)]{xena2020}
+Goldman, M.~J., Craft, B., Hastie, M., Repečka, K., McDade, F., Kamath, A., Banerjee, A., Luo, Y., Rogers, D., Brooks, A.~N., Zhu, J., \& Haussler, D. (2020). Visualizing and interpreting cancer genomics data via the Xena platform. \textit{Nature Biotechnology, 38}(6), 675--678. \url{https://doi.org/10.1038/s41587-020-0546-8}
+
+\bibitem[Howard et~al.(2021)]{howard2021}
+Howard, F.~M., Dolezal, J., Kochanny, S., Schulte, J., Chen, H., Heij, L., Huo, D., Nanda, R., Olopade, O.~I., Kather, J.~N., Cipriani, N., Grossman, R.~L., \& Pearson, A.~T. (2021). The impact of site-specific digital histology signatures on deep learning model accuracy and bias. \textit{Nature Communications, 12}(1), 4423. \url{https://doi.org/10.1038/s41467-021-24698-1}
+
+\bibitem[Mermel et~al.(2011)]{gistic2011}
+Mermel, C.~H., Schumacher, S.~E., Hill, B., Meyerson, M.~L., Beroukhim, R., \& Getz, G. (2011). GISTIC2.0 facilitates sensitive and confident localization of the targets of focal somatic copy-number alteration in human cancers. \textit{Genome Biology, 12}(4), R41. \url{https://doi.org/10.1186/gb-2011-12-4-r41}
+
+\bibitem[Pedregosa et~al.(2011)]{sklearn2011}
+Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., Vanderplas, J., Passos, A., Cournapeau, D., Brucher, M., Perrot, M., \& Duchesnay, É. (2011). Scikit-learn: Machine learning in Python. \textit{Journal of Machine Learning Research, 12}, 2825--2830.
+
+\end{thebibliography}
+
+\end{document}

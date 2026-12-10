@@ -1,0 +1,43 @@
+% Preámbulo del informe en R Markdown (includes: in_header)
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[section]{placeins}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[round]{natbib}
+
+\definecolor{noche}{HTML}{0B132B}
+\definecolor{azul}{HTML}{3F88C5}
+\definecolor{rojo}{HTML}{E84855}
+\definecolor{naranjo}{HTML}{F9A03F}
+\definecolor{lavanda}{HTML}{F7F7FF}
+
+\AtBeginDocument{\hypersetup{colorlinks=true, linkcolor=azul, citecolor=azul, urlcolor=azul}}
+\titleformat{\section}{\normalfont\large\bfseries\color{noche}}{\textcolor{azul}{\thesection}}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries\color{noche}}{\textcolor{azul}{\thesubsection}}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{6pt}{2pt}
+\captionsetup{labelfont={bf,color=azul}, font=small}
+\arrayrulecolor{noche}
+\setlist{nosep,leftmargin=*}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\bibhang}{1.27cm}
+\setlength{\bibsep}{3pt}
+\graphicspath{{figuras/}}
+\emergencystretch=2em
+
+% Cifras generadas automáticamente por los notebooks
+\input{cifras.tex}
+\input{cifras_centro.tex}
+\input{cifras_final.tex}
+\input{cifras_errores.tex}
+\input{cifras_extra.tex}
+
