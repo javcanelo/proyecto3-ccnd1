@@ -1,0 +1,5 @@
+modelo	AUROC_estratificada	AUROC_por_centro	DE_por_centro	AUPRC_por_centro	C_mediana_por_centro	caida
+Subsitio	0.5533	0.5516	0.0709	0.2996		0.0017
+TITAN	0.6235	0.6271	0.0699	0.4023	0.0100	-0.0036
+TITAN + subsitio	0.6275	0.6284	0.0657	0.3992	0.0100	-0.0009
+Control positivo	0.8955	0.8879	0.0271	0.7573	0.0032	0.0076

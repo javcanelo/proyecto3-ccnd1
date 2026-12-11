@@ -1,0 +1,15 @@
+variable	clase_real	n	categorias	p_kruskal
+grado	No amplificado	336	5	0.003184
+grado	Amplificado	105	3	0.3661
+estadio	No amplificado	303	4	0.02319
+estadio	Amplificado	94	4	0.9921
+tabaco	No amplificado	328	4	0.03811
+tabaco	Amplificado	104	4	0.3332
+hpv_p16	No amplificado	64	2	0.02557
+N	No amplificado	326	7	0.4696
+N	Amplificado	102	6	0.8461
+sexo	No amplificado	338	2	0.04794
+sexo	Amplificado	106	2	0.8016
+laminas	No amplificado	338	2	0.4915
+subsitio	No amplificado	338	3	0.004857
+subsitio	Amplificado	106	4	0.7162

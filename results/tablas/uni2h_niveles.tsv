@@ -1,0 +1,7 @@
+	n	positivos	AUROC_UNI2-h	inf_UNI2-h	sup_UNI2-h	AUROC_TITAN	inf_TITAN	sup_TITAN
+Amplificación (GISTIC2 +2)	444.0000	106.0000	0.6293	0.5255	0.7401	0.6366	0.5521	0.7480
+Carga alta de alteraciones	444.0000	222.0000	0.7013	0.6238	0.7567	0.7305	0.6469	0.8058
+Amplificación tipo FISH (≥ 4 copias)	444.0000	108.0000	0.6008	0.4854	0.7123	0.6159	0.5171	0.7141
+Sobreexpresión de ARN (cuartil superior)	436.0000	109.0000	0.5855	0.4750	0.7094	0.5987	0.4826	0.7157
+Ciclina D1 por RPPA (cuartil superior)	329.0000	83.0000	0.6204	0.5101	0.7413	0.6288	0.5300	0.7566
+Laringe frente a cavidad oral (control)	383.0000	103.0000	0.8425	0.7495	0.9201	0.9041	0.8190	0.9609

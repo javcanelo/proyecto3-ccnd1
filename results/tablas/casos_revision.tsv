@@ -1,0 +1,31 @@
+tipo	patient	particion	subsitio	tss	CCND1	prob	expresion	grado	estadio	tabaco	hpv_p16	lamina	enlace	observacion
+FP	TCGA-P3-A5QF	entrenamiento	Cavidad oral	P3	-1	0.919	10.087	G2	IV	1.000		TCGA-P3-A5QF-01Z-00-DX1.EC33D817-A9FF-4406-9FE4-12D0F37AA189	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-P3-A5QF	
+FP	TCGA-CV-7254	prueba	Cavidad oral	CV	0	0.915	11.888	G3	II	4.000		TCGA-CV-7254-01Z-00-DX1.ACCE315D-AA82-462C-A84E-5ECE487A179A	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-CV-7254	
+FP	TCGA-D6-6827	entrenamiento	Cavidad oral	D6	1	0.897	13.182	G3	I	2.000		TCGA-D6-6827-01Z-00-DX1.4606a46b-6b03-4011-b469-7328b3949727	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-D6-6827	
+FP	TCGA-QK-A6VB	prueba	Cavidad oral	QK	0	0.876	9.831	G2	IV	4.000		TCGA-QK-A6VB-01Z-00-DX1.FE7E0C89-BB9B-479F-97B0-40B52735E8F7	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-QK-A6VB	
+FP	TCGA-DQ-7593	entrenamiento	Orofaringe	DQ	0	0.866	11.846	G4		2.000	Positive	TCGA-DQ-7593-01Z-00-DX1.973A0BE2-053D-487A-90CF-C6ADB8384E8B	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-DQ-7593	
+FP	TCGA-CV-A45W	prueba	Laringe	CV	1	0.863	11.119	G2	II	2.000		TCGA-CV-A45W-01Z-00-DX1.6123D9EE-BB0B-479E-9CCF-345AAD567E9C	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-CV-A45W	
+FP	TCGA-CV-6948	entrenamiento	Cavidad oral	CV	0	0.863	11.129	G2	IV			TCGA-CV-6948-01Z-00-DX1.5FBC4FBA-681D-45AB-BE39-3976CED6A550	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-CV-6948	
+FP	TCGA-CV-7416	entrenamiento	Cavidad oral	CV	1	0.856	11.545	GX	IV	1.000		TCGA-CV-7416-01Z-00-DX1.6084AAA1-CBB4-448D-A902-6ADCE3D4936F	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-CV-7416	
+FP	TCGA-P3-A6T6	entrenamiento	Cavidad oral	P3	0	0.830	9.879	G3	IV	1.000		TCGA-P3-A6T6-01Z-00-DX1.4873798C-A2AD-40D5-B5B3-FCF75735C4F3	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-P3-A6T6	
+FP	TCGA-DQ-5629	entrenamiento	Laringe	DQ	0	0.821	10.560	G2		4.000	Negative	TCGA-DQ-5629-01Z-00-DX1.A5FB326B-4EC1-4446-B98A-392126168863	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-DQ-5629	
+FN	TCGA-CV-5431	entrenamiento	Laringe	CV	2	0.046	14.487	G3	IV	4.000		TCGA-CV-5431-01Z-00-DX1.27F6CF96-195D-4811-97CC-B38A4FA80E06	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-CV-5431	
+FN	TCGA-CN-6013	entrenamiento	Cavidad oral	CN	2	0.053	15.131	G3	IV	1.000	Negative	TCGA-CN-6013-01Z-00-DX1.a6f4b6de-f4b4-47e7-a2da-259b3e5e147f	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-CN-6013	
+FN	TCGA-F7-A50I	entrenamiento	Laringe	F7	2	0.055	13.692	G2	IV	2.000		TCGA-F7-A50I-01Z-00-DX1.D777F9AF-D8B8-4EFF-9961-C456EBEB967D	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-F7-A50I	
+FN	TCGA-BA-4074	prueba	Cavidad oral	BA	2	0.062	12.675	G3	IV	2.000		TCGA-BA-4074-01Z-00-DX1.937DC1B1-C9A4-4E67-B5FD-A0C0C60D2628	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-BA-4074	
+FN	TCGA-CV-7422	entrenamiento	Laringe	CV	2	0.064	12.600	G3	IV	4.000		TCGA-CV-7422-01Z-00-DX1.AD56277C-5035-4B2F-957C-CB240EFB5669	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-CV-7422	
+FN	TCGA-CV-6935	entrenamiento	Laringe	CV	2	0.119	15.575	G3	IV	2.000		TCGA-CV-6935-01Z-00-DX1.9C449CB2-FB6D-41D1-A4A6-3069DC84A697	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-CV-6935	
+FN	TCGA-CQ-A4CA	entrenamiento	Cavidad oral	CQ	2	0.125	14.620	G2	II	2.000		TCGA-CQ-A4CA-01Z-00-DX1.578FE09A-AA5A-4F41-BF8E-003BC1297862	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-CQ-A4CA	
+FN	TCGA-UF-A7JV	prueba	Hipofaringe	UF	2	0.127	14.580	G2	IV	1.000		TCGA-UF-A7JV-01Z-00-DX1.55EF22B7-002A-4CCD-BBD4-99DDE19B3EA7	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-UF-A7JV	
+FN	TCGA-CN-4739	prueba	Laringe	CN	2	0.135	13.449	G2	IV	4.000		TCGA-CN-4739-01Z-00-DX1.e50266c3-606e-4103-a029-021246d4d1df	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-CN-4739	
+FN	TCGA-BA-5149	entrenamiento	Cavidad oral	BA	2	0.138	13.974	G2	IV	2.000		TCGA-BA-5149-01Z-00-DX1.ecb9aaa2-68b0-47e2-b96f-8cd78bf0a6fb	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-BA-5149	
+VP	TCGA-P3-A6T4	entrenamiento	Cavidad oral	P3	2	0.940	12.941	G2	IV	2.000		TCGA-P3-A6T4-01Z-00-DX1.5DC1C4B4-7BB2-44AE-8D7A-FFFA3CB4BE63	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-P3-A6T4	
+VP	TCGA-MT-A51W	entrenamiento	Orofaringe	MT	2	0.921	12.097	G2	I	2.000	Negative	TCGA-MT-A51W-01Z-00-DX1.92B14BE2-36B1-4A2D-A735-DE6D631006A7	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-MT-A51W	
+VP	TCGA-CN-6997	entrenamiento	Laringe	CN	2	0.914	13.667	G3	IV	4.000	Negative	TCGA-CN-6997-01Z-00-DX1.7c1686d4-7c15-4332-b962-b36b499dee85	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-CN-6997	
+VP	TCGA-BB-4217	prueba	Laringe	BB	2	0.896	14.368	G3	IV	2.000		TCGA-BB-4217-01Z-00-DX1.E351C8DB-F6CB-4327-9FEC-B9001E70C913	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-BB-4217	
+VP	TCGA-QK-A6IH	entrenamiento	Cavidad oral	QK	2	0.872	12.796	G2	IV	1.000		TCGA-QK-A6IH-01Z-00-DX1.64FBAC70-4F12-4CB4-AA19-DC00AAC18F44	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-QK-A6IH	
+VN	TCGA-D6-A6EK	entrenamiento	Laringe	D6	0	0.006	10.989	G1	III	4.000		TCGA-D6-A6EK-01Z-00-DX1.E2A056C2-ADEF-4800-86E9-1B95E5FB5F88	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-D6-A6EK	
+VN	TCGA-BA-5557	entrenamiento	Cavidad oral	BA	0	0.012	11.435	G2	III	1.000		TCGA-BA-5557-01Z-00-DX1.40be784e-d030-414f-aecf-620c0f8d9be3	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-BA-5557	
+VN	TCGA-CN-6020	prueba	Cavidad oral	CN	1	0.015	12.888	G2	III	2.000	Negative	TCGA-CN-6020-01Z-00-DX1.910f4ce3-873f-4712-b896-789d764513a7	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-CN-6020	
+VN	TCGA-HD-A6HZ	entrenamiento	Cavidad oral	HD	-1	0.027	11.820	G2	III	1.000		TCGA-HD-A6HZ-01Z-00-DX1.DA05A854-E793-4CEA-A18D-0D5D2C0B4FE9	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-HD-A6HZ	
+VN	TCGA-CN-6021	entrenamiento	Laringe	CN	-1	0.031	11.256	G2		4.000		TCGA-CN-6021-01Z-00-DX1.613eb0f9-f1ca-49a9-9bb8-7fdbb29d7665	https://www.cbioportal.org/patient?studyId=hnsc_tcga&caseId=TCGA-CN-6021	

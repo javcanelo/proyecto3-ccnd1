@@ -1,0 +1,3 @@
+grupo	n	positivos	AUROC	IC95_inf	IC95_sup
+Cavidad oral	70	15	0.6958	0.5393	0.8304
+Sin ganancia +1 en negativos	86	26	0.6564	0.5371	0.7725

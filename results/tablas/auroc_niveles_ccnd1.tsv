@@ -1,0 +1,5 @@
+	n	positivos	AUROC	p2.5	p97.5	AUROC_subsitio	ganancia
+Amplificación (GISTIC2 +2)	444.0000	106.0000	0.6366	0.5521	0.7480	0.5478	0.0888
+Amplificación tipo FISH (≥ 4 copias)	444.0000	108.0000	0.6159	0.5171	0.7141	0.5422	0.0737
+Sobreexpresión de ARN (cuartil superior)	436.0000	109.0000	0.5987	0.4826	0.7157	0.5425	0.0562
+Ciclina D1 por RPPA (cuartil superior)	329.0000	83.0000	0.6288	0.5300	0.7566	0.4787	0.1501
